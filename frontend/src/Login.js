@@ -1,11 +1,9 @@
-
 import React, { useState } from "react";
 import axios from "axios";
-import Main from "./Main";
 import { useNavigate } from "react-router-dom";
 
 
-function Login()
+function Login({ onLogin })
 {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -28,11 +26,12 @@ function Login()
 
             alert(response.data.message);
 
+            onLogin();
             setEmail("");
             setPassword("");
 
             // Navigate to Main.js
-            navigate("/Main"); 
+            navigate("/main");
         }
         catch (err)
         {
@@ -48,7 +47,7 @@ function Login()
 
             <form onSubmit={handleLogin}>
 
-                <h2>Student Login</h2>
+                <h2>Bus User Login</h2>
 
                 <input
                     type="email"

@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import Register from "./Register";
 import Login from "./Login";
 import Main from "./Main";
@@ -10,56 +10,87 @@ import FilteredBuses from "./FilteredBuses";
 import SeatSelection from "./SeatSelection";
 import Payment from "./Payment";
 
-function App() {
+function Navigation({ isLoggedIn, onLogout }) {
+  const navigate = useNavigate();
+
   return (
+    <nav
+      style={{
+        padding: "20px",
+        background: "#263c63",
+        display: "flex",
+        gap: "25px"
+      }}
+    >
+      {isLoggedIn ? (
+        <button
+          type="button"
+          style={{
+            color: "white",
+            background: "transparent",
+            border: "none",
+            cursor: "pointer",
+            font: "inherit",
+            margin: 0,
+            padding: 0
+          }}
+          onClick={() => {
+            onLogout();
+            navigate("/login");
+          }}
+        >
+          Logout
+        </button>
+      ) : (
+        <>
+            <Link to="/register" style={{ color: "white" }}>
+              Register
+            </Link>
+            <Link to="/login" style={{ color: "white" }}>
+              Login
+            </Link>
+        </>
+      )}
+    </nav>
+  );
+}
 
-        <div> 
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    () => localStorage.getItem("isLoggedIn") === "true"
+  );
 
-                <Link to="/register">
-                   
-                    Register
-                </Link>
+  const handleLogin = () => {
+    localStorage.setItem("isLoggedIn", "true");
+    setIsLoggedIn(true);
+  };
 
-                <Link to="/login">
-                    
-                    Login
-                </Link>
+  const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+    setIsLoggedIn(false);
+  };
 
+  return (
+    <BrowserRouter>
+      <h1>Bus Booking System</h1>
 
-            <Routes>
+      <Navigation isLoggedIn={isLoggedIn} onLogout={handleLogout} />
 
-                <Route
-                    path="/"
-                    element={<Register />}
-                />
-
-                <Route
-                    path="/register"
-                    element={<Register />}
-                />
-
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
-
-                 <Route
-                    path="/main"
-                    element={<Main />}
-                />
-                
-              <Route path="/home" element={<Home />} />
-              <Route path="/bookbus" element={<Bookbus />} />
-              <Route path="/searchbus" element={<Searchbus />} />
-              <Route path="/filtered-buses" element={<FilteredBuses />} />
-              <Route path="/seat-selection" element={<SeatSelection />} />
-              <Route path="/payment" element={<Payment />} />
-      
-
-            </Routes>
-
-        </div>
-
+      <Routes>
+        <Route path="/" element={<Register />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
+        <Route element={<Main />}>
+          <Route path="/main" element={null} />
+          <Route path="/bookbus" element={<Bookbus />} />
+          <Route path="/searchbus" element={<Searchbus />} />
+        </Route>
+        <Route path="/home" element={<Home />} />
+        <Route path="/filtered-buses" element={<FilteredBuses />} />
+        <Route path="/seat-selection" element={<SeatSelection />} />
+        <Route path="/payment" element={<Payment />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

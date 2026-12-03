@@ -49,10 +49,24 @@ function Payment() {
                 }
             );
 
+            const contentType = response.headers.get('content-type') || '';
+
+            if (!contentType.toLowerCase().includes('application/json')) {
+                if (response.status === 404) {
+                    throw new Error(
+                        "Booking API not found. Restart the backend from this project's backend folder."
+                    );
+                }
+
+                throw new Error(
+                    `Booking API returned an unexpected response (HTTP ${response.status}).`
+                );
+            }
+
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message);
+                throw new Error(data.message || `Booking failed (HTTP ${response.status}).`);
             }
 
             alert('Booking saved successfully!');
