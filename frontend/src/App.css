@@ -1,0 +1,88 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.App {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.search,
+.buses,
+.seat-container,
+.payment-container,
+.confirmation-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 24px auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    display: grid;
+    gap: 8px;
+}
+
+input,
+select {
+    width: 100%;
+}
+
+button {
+    margin: 4px 4px 4px 0;
+}
+
+.bus-card {
+    padding: 8px 0;
+    border-top: 1px solid;
+}
+
+.search-buses {
+    width: 100%;
+    max-width: 600px;
+    margin: 24px auto;
+}
+
+.book-bus-link {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #333;
+    color: #111;
+    text-decoration: none;
+}
+
+.bus-layout {
+    max-width: 300px;
+    margin: 16px auto;
+}
+
+.driver {
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.seat-grid button {
+    min-height: 38px;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    body {
+        margin: 8px;
+    }
+}
