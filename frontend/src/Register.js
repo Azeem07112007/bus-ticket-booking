@@ -44,7 +44,7 @@ function Register()
 
             <form onSubmit={handleRegister}>
 
-                <h2>Student Registration</h2>
+                <h2>Bus User Registration</h2>
 
                 <input
                     type="text"

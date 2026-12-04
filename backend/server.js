@@ -351,7 +351,7 @@ app.post("/register", async (req, res) => {
         await newUser.save();
 
         res.status(201).json({
-            message: "Student Registered Successfully"
+            message: "Bus User Registered Successfully"
         });
 
     }
